@@ -1,0 +1,20 @@
+name: Bug
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This repository is public and made for tests. Use invented data only.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens, and what should happen
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Requests and exact answers, so that a test can decide.
+    validations:
+      required: true
