@@ -28,8 +28,9 @@ async function answer(
   today: () => Day,
   request: IncomingMessage,
 ): Promise<[status: number, body: unknown]> {
-  const { pathname } = new URL(request.url ?? '/', 'http://localhost');
-  const route = `${request.method ?? ''} ${pathname}`;
+  const url = URL.parse(request.url ?? '/', 'http://localhost');
+  if (!url) throw new Refused('not-found', 'there is no such page');
+  const route = `${request.method ?? ''} ${url.pathname}`;
   if (route === 'GET /books') return [200, library.list()];
   if (route === 'GET /overdue') return [200, library.overdue(today())];
   if (route === 'POST /books') return [201, library.add(await readField(request, 'title'))];
